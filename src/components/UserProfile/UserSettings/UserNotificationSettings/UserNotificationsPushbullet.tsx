@@ -70,6 +70,7 @@ const UserPushbulletSettings = () => {
         try {
           await axios.post(`/api/v1/user/${user?.id}/settings/notifications`, {
             pgpKey: data?.pgpKey,
+            notifyEmail: data?.notifyEmail,
             discordIds: data?.discordIds,
             pushbulletAccessToken: values.pushbulletAccessToken,
             pushoverApplicationToken: data?.pushoverApplicationToken,

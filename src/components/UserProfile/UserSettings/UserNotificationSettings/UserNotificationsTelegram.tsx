@@ -87,6 +87,7 @@ const UserTelegramSettings = () => {
         try {
           await axios.post(`/api/v1/user/${user?.id}/settings/notifications`, {
             pgpKey: data?.pgpKey,
+            notifyEmail: data?.notifyEmail,
             discordIds: data?.discordIds,
             pushbulletAccessToken: data?.pushbulletAccessToken,
             pushoverApplicationToken: data?.pushoverApplicationToken,

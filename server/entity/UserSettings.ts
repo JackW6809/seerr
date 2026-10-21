@@ -55,6 +55,9 @@ export class UserSettings {
   @Column({ nullable: true })
   public pgpKey?: string;
 
+  @Column({ nullable: true })
+  public notifyEmail?: string;
+
   @Column({ type: 'text', nullable: true, transformer: jsonArrayTransformer })
   public discordIds: string[];
 

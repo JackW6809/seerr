@@ -342,20 +342,20 @@ class EmailAgent
           type: Notification[type],
           subject: payload.subject,
         });
-
         try {
           const email = new PreparedEmail(
             this.getSettings(),
             payload.notifyUser.settings?.pgpKey
           );
-          if (
-            validator.isEmail(payload.notifyUser.email, { require_tld: false })
-          ) {
+          const userEmail =
+            payload.notifyUser.settings?.notifyEmail ||
+            payload.notifyUser.email;
+          if (validator.isEmail(userEmail, { require_tld: false })) {
             await email.send(
               this.buildMessage(
                 type,
                 payload,
-                payload.notifyUser.email,
+                userEmail,
                 payload.notifyUser.displayName,
                 payload.notifyUser.settings?.locale as AvailableLocale
               )
@@ -411,12 +411,13 @@ class EmailAgent
                 this.getSettings(),
                 user.settings?.pgpKey
               );
-              if (validator.isEmail(user.email, { require_tld: false })) {
+              const userEmail = user.settings?.notifyEmail || user.email;
+              if (validator.isEmail(userEmail, { require_tld: false })) {
                 await email.send(
                   this.buildMessage(
                     type,
                     payload,
-                    user.email,
+                    userEmail,
                     user.displayName,
                     user.settings?.locale as AvailableLocale
                   )
